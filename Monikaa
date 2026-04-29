@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+    <meta charset="UTF-8">
+    <title>Сұрақ</title>
+    <style>
+        body {
+            background-color: pink;
+            height: 100vh;
+            margin: 0;
+            overflow: hidden;
+            font-family: Arial, sans-serif;
+            color: white;
+        }
+
+        h1 {
+            text-align: center;
+            margin-top: 50px;
+        }
+
+        #yes, #no {
+            position: absolute;
+            padding: 15px 25px;
+            font-size: 18px;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+        }
+
+        #yes {
+            background-color: lightgreen;
+            left: 40%;
+            top: 50%;
+        }
+
+        #no {
+            background-color: lightcoral;
+            left: 55%;
+            top: 50%;
+        }
+
+        #message {
+            display: none;
+            position: absolute;
+            top: 40%;
+            width: 100%;
+            text-align: center;
+            font-size: 50px;
+            font-weight: bold;
+            color: white;
+        }
+
+        /* ЖҮРЕКТЕР */
+        .heart {
+            position: absolute;
+            color: red;
+            font-size: 20px;
+            animation: floatUp linear infinite;
+        }
+
+        @keyframes floatUp {
+            from {
+                transform: translateY(100vh);
+                opacity: 1;
+            }
+            to {
+                transform: translateY(-10vh);
+                opacity: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <h1 id="question">7 майға подарок керек па?</h1>
+
+    <button id="yes">Иә</button>
+    <button id="no">Жоқ</button>
+
+    <div id="message">Өзіңнен көр 😄</div>
+
+    <script>
+        let yesBtn = document.getElementById("yes");
+
+        function moveButton() {
+            let x = Math.random() * (window.innerWidth - 100);
+            let y = Math.random() * (window.innerHeight - 50);
+
+            yesBtn.style.left = x + "px";
+            yesBtn.style.top = y + "px";
+        }
+
+        yesBtn.addEventListener("mouseover", moveButton);
+        yesBtn.addEventListener("click", moveButton);
+
+        document.getElementById("no").addEventListener("click", () => {
+            document.getElementById("question").style.display = "none";
+            document.getElementById("yes").style.display = "none";
+            document.getElementById("no").style.display = "none";
+            document.getElementById("message").style.display = "block";
+        });
+
+        // ЖҮРЕК ЖАСАУ
+        function createHeart() {
+            let heart = document.createElement("div");
+            heart.classList.add("heart");
+            heart.innerHTML = "❤️";
+
+            heart.style.left = Math.random() * 100 + "vw";
+            heart.style.fontSize = (Math.random() * 20 + 15) + "px";
+            heart.style.animationDuration = (Math.random() * 3 + 2) + "s";
+
+            document.body.appendChild(heart);
+
+            setTimeout(() => {
+                heart.remove();
+            }, 5000);
+        }
+
+        setInterval(createHeart, 300);
+    </script>
+
+</body>
+</html>
